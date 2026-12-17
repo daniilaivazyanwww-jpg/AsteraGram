@@ -663,6 +663,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
     private final static int gift_premium = 38;
     private final static int channel_stories = 39;
     private final static int edit_color = 40;
+    private final static int edit_profile_banner = 0x7e1f; // asteragram: profile banner
     private final static int edit_profile = 41;
     private final static int copy_link_profile = 42;
     private final static int set_username = 43;
@@ -1466,6 +1467,9 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                 if (progressToGradient > 0) {
                     backgroundPaint.setAlpha((int) (0xFF * progressToGradient));
                     canvas.drawRect(0, 0, getMeasuredWidth(), y1, backgroundPaint);
+                }
+                if (userId != 0) { // asteragram: profile banner
+                    com.asteragram.messenger.banner.BannerNet.draw(this, canvas, userId, userId == getUserConfig().getClientUserId(), getMeasuredWidth(), y1, mediaHeaderAnimationProgress);
                 }
                 if (hasEmoji && !capturing) {
                     final float loadedScale = emojiLoadedT.set(isEmojiLoaded());
@@ -2993,6 +2997,8 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     }
                 } else if (id == edit_info) {
                     presentFragment(new UserInfoActivity());
+                } else if (id == edit_profile_banner) {
+                    presentFragment(new com.asteragram.messenger.banner.ui.ProfileBannerActivity());
                 } else if (id == edit_color) {
 //                    if (!getUserConfig().isPremium()) {
 //                        showDialog(new PremiumFeatureBottomSheet(ProfileActivity.this, PremiumPreviewFragment.PREMIUM_FEATURE_NAME_COLOR, true));
@@ -12913,6 +12919,7 @@ public class ProfileActivity extends BaseFragment implements NotificationCenter.
                     }
                 }
                 editColorItem = otherItem.addSubItem(edit_color, R.drawable.menu_profile_colors, LocaleController.getString(R.string.ProfileColorEdit));
+                otherItem.addSubItem(edit_profile_banner, R.drawable.msg_addphoto, LocaleController.getString(R.string.AsteraProfileBanner));
                 updateEditColorIcon();
                 if (myProfile) {
                     setUsernameItem = otherItem.addSubItem(set_username, R.drawable.menu_username_change, getString(R.string.ProfileUsernameEdit));
